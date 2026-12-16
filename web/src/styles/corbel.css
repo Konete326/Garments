@@ -1,0 +1,778 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--corbel-primary);
+  --color-primary-foreground: var(--corbel-primary-fg);
+  --color-background: var(--corbel-bg);
+  --color-foreground: var(--corbel-fg);
+  --color-card: var(--corbel-card);
+  --color-card-foreground: var(--corbel-fg);
+  --color-popover: var(--corbel-card);
+  --color-popover-foreground: var(--corbel-fg);
+  --color-muted: var(--corbel-muted);
+  --color-muted-foreground: var(--corbel-muted-fg);
+  --color-secondary: var(--corbel-muted);
+  --color-secondary-foreground: var(--corbel-fg);
+  --color-accent: var(--corbel-accent-soft);
+  --color-accent-foreground: var(--corbel-fg);
+  --color-destructive: var(--corbel-danger);
+  --color-border: var(--corbel-border);
+  --color-input: var(--corbel-border);
+  --color-ring: var(--corbel-primary);
+}
+
+/* ==========================================================================
+   Corbel Sales Analytics Dashboard Design System — Elite Dev Garments
+   - Warm Light & Deep Dark foundation via light-dark() + media fallbacks
+   - 4 curated palettes: mono, pastel, ocean, sage
+   - Accessible animation (3-tier prefers-reduced-motion) & forced-colors
+   - Zero horizontal overflow down to 320px
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  /* Concentric Border Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Density defaults (normal — fits 5-row tables cleanly on 1280x800) */
+  --density-card-pad: 0.9375rem;
+  --density-section-gap: 0.75rem;
+  --density-row-py: 0.5rem;
+  --density-control-h: 2.3125rem;
+
+  /* Typography */
+  --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Foundation Light / Dark pairs */
+  --bg-light: #f6f4ef;
+  --bg-dark: #0c0c0d;
+  --fg-light: #1a1816;
+  --fg-dark: #f2f2f4;
+  --card-light: #fdfcfa;
+  --card-dark: #141416;
+  --card-elevated-light: #ffffff;
+  --card-elevated-dark: #1b1b1e;
+  --muted-light: #ece8e0;
+  --muted-dark: #1c1c20;
+  --muted-fg-light: #645e56;
+  --muted-fg-dark: #9497a1;
+  --border-light: #e2ddd4;
+  --border-dark: #27272b;
+  --dock-light: rgba(253, 252, 250, 0.88);
+  --dock-dark: rgba(20, 20, 22, 0.9);
+  --glass-light: rgba(253, 252, 250, 0.78);
+  --glass-dark: rgba(20, 20, 22, 0.82);
+
+  /* Semantic Status Colors (high-contrast in both modes) */
+  --success-light: #157f4b;
+  --success-dark: #4ade80;
+  --success-bg-light: rgba(21, 127, 75, 0.11);
+  --success-bg-dark: rgba(74, 222, 128, 0.14);
+
+  --warning-light: #b45309;
+  --warning-dark: #fbbf24;
+  --warning-bg-light: rgba(180, 83, 9, 0.11);
+  --warning-bg-dark: rgba(251, 191, 36, 0.14);
+
+  --danger-light: #c82333;
+  --danger-dark: #f87171;
+  --danger-bg-light: rgba(200, 35, 51, 0.11);
+  --danger-bg-dark: rgba(248, 113, 113, 0.14);
+
+  /* Palette 1 (Default): Mono — Corbel Graphite & Warm Alabaster */
+  --primary-light: #1c1917;
+  --primary-dark: #eceae4;
+  --primary-fg-light: #fafaf9;
+  --primary-fg-dark: #111113;
+  --accent-soft-light: #e8e3da;
+  --accent-soft-dark: #1f1f24;
+  --chart-1-light: #1c1917;
+  --chart-1-dark: #e7e5e4;
+  --chart-2-light: #78716c;
+  --chart-2-dark: #a8a29e;
+  --chart-3-light: #a8a29e;
+  --chart-3-dark: #57534e;
+  --ring-light: #292524;
+  --ring-dark: #d6d3cb;
+
+  /* Scrollbar tokens (contrast-checked >= 3:1, non-animated) */
+  --scrollbar-track-light: #ebe7df;
+  --scrollbar-track-dark: #131316;
+  --scrollbar-thumb-light: #7c756b;
+  --scrollbar-thumb-dark: #52525b;
+
+  /* Resolve tokens (fallback for browsers without light-dark()) */
+  --corbel-bg: var(--bg-light);
+  --corbel-fg: var(--fg-light);
+  --corbel-card: var(--card-light);
+  --corbel-card-elevated: var(--card-elevated-light);
+  --corbel-muted: var(--muted-light);
+  --corbel-muted-fg: var(--muted-fg-light);
+  --corbel-border: var(--border-light);
+  --corbel-dock: var(--dock-light);
+  --corbel-glass: var(--glass-light);
+  --corbel-primary: var(--primary-light);
+  --corbel-primary-fg: var(--primary-fg-light);
+  --corbel-accent-soft: var(--accent-soft-light);
+  --corbel-ring: var(--ring-light);
+  --corbel-success: var(--success-light);
+  --corbel-success-bg: var(--success-bg-light);
+  --corbel-warning: var(--warning-light);
+  --corbel-warning-bg: var(--warning-bg-light);
+  --corbel-danger: var(--danger-light);
+  --corbel-danger-bg: var(--danger-bg-light);
+  --corbel-chart-1: var(--chart-1-light);
+  --corbel-chart-2: var(--chart-2-light);
+  --corbel-chart-3: var(--chart-3-light);
+  --corbel-scrollbar-track: var(--scrollbar-track-light);
+  --corbel-scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  /* Reflect <meta name="color-scheme"> override back into CSS */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+/* Fallback for browsers without light-dark() when OS prefers dark */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --corbel-bg: var(--bg-dark);
+    --corbel-fg: var(--fg-dark);
+    --corbel-card: var(--card-dark);
+    --corbel-card-elevated: var(--card-elevated-dark);
+    --corbel-muted: var(--muted-dark);
+    --corbel-muted-fg: var(--muted-fg-dark);
+    --corbel-border: var(--border-dark);
+    --corbel-dock: var(--dock-dark);
+    --corbel-glass: var(--glass-dark);
+    --corbel-primary: var(--primary-dark);
+    --corbel-primary-fg: var(--primary-fg-dark);
+    --corbel-accent-soft: var(--accent-soft-dark);
+    --corbel-ring: var(--ring-dark);
+    --corbel-success: var(--success-dark);
+    --corbel-success-bg: var(--success-bg-dark);
+    --corbel-warning: var(--warning-dark);
+    --corbel-warning-bg: var(--warning-bg-dark);
+    --corbel-danger: var(--danger-dark);
+    --corbel-danger-bg: var(--danger-bg-dark);
+    --corbel-chart-1: var(--chart-1-dark);
+    --corbel-chart-2: var(--chart-2-dark);
+    --corbel-chart-3: var(--chart-3-dark);
+    --corbel-scrollbar-track: var(--scrollbar-track-dark);
+    --corbel-scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --corbel-bg: var(--bg-dark);
+  --corbel-fg: var(--fg-dark);
+  --corbel-card: var(--card-dark);
+  --corbel-card-elevated: var(--card-elevated-dark);
+  --corbel-muted: var(--muted-dark);
+  --corbel-muted-fg: var(--muted-fg-dark);
+  --corbel-border: var(--border-dark);
+  --corbel-dock: var(--dock-dark);
+  --corbel-glass: var(--glass-dark);
+  --corbel-primary: var(--primary-dark);
+  --corbel-primary-fg: var(--primary-fg-dark);
+  --corbel-accent-soft: var(--accent-soft-dark);
+  --corbel-ring: var(--ring-dark);
+  --corbel-success: var(--success-dark);
+  --corbel-success-bg: var(--success-bg-dark);
+  --corbel-warning: var(--warning-dark);
+  --corbel-warning-bg: var(--warning-bg-dark);
+  --corbel-danger: var(--danger-dark);
+  --corbel-danger-bg: var(--danger-bg-dark);
+  --corbel-chart-1: var(--chart-1-dark);
+  --corbel-chart-2: var(--chart-2-dark);
+  --corbel-chart-3: var(--chart-3-dark);
+  --corbel-scrollbar-track: var(--scrollbar-track-dark);
+  --corbel-scrollbar-thumb: var(--scrollbar-thumb-dark);
+}
+
+/* Modern Baseline: light-dark() automatically tracks computed color-scheme */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --corbel-bg: light-dark(var(--bg-light), var(--bg-dark));
+    --corbel-fg: light-dark(var(--fg-light), var(--fg-dark));
+    --corbel-card: light-dark(var(--card-light), var(--card-dark));
+    --corbel-card-elevated: light-dark(var(--card-elevated-light), var(--card-elevated-dark));
+    --corbel-muted: light-dark(var(--muted-light), var(--muted-dark));
+    --corbel-muted-fg: light-dark(var(--muted-fg-light), var(--muted-fg-dark));
+    --corbel-border: light-dark(var(--border-light), var(--border-dark));
+    --corbel-dock: light-dark(var(--dock-light), var(--dock-dark));
+    --corbel-glass: light-dark(var(--glass-light), var(--glass-dark));
+    --corbel-primary: light-dark(var(--primary-light), var(--primary-dark));
+    --corbel-primary-fg: light-dark(var(--primary-fg-light), var(--primary-fg-dark));
+    --corbel-accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --corbel-ring: light-dark(var(--ring-light), var(--ring-dark));
+    --corbel-success: light-dark(var(--success-light), var(--success-dark));
+    --corbel-success-bg: light-dark(var(--success-bg-light), var(--success-bg-dark));
+    --corbel-warning: light-dark(var(--warning-light), var(--warning-dark));
+    --corbel-warning-bg: light-dark(var(--warning-bg-light), var(--warning-bg-dark));
+    --corbel-danger: light-dark(var(--danger-light), var(--danger-dark));
+    --corbel-danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --corbel-chart-1: light-dark(var(--chart-1-light), var(--chart-1-dark));
+    --corbel-chart-2: light-dark(var(--chart-2-light), var(--chart-2-dark));
+    --corbel-chart-3: light-dark(var(--chart-3-light), var(--chart-3-dark));
+    --corbel-scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --corbel-scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+/* ==========================================================================
+   4 Curated Corbel Palettes: mono | pastel | ocean | sage
+   ========================================================================== */
+
+html[data-palette="pastel"] {
+  --bg-light: #f8f4f2;
+  --bg-dark: #0f0d0e;
+  --card-light: #fffdfd;
+  --card-dark: #171416;
+  --muted-light: #f0e7e4;
+  --muted-dark: #201c1f;
+  --border-light: #e6dad6;
+  --border-dark: #2d262a;
+  --primary-light: #b84a62;
+  --primary-dark: #b65a6e;
+  --primary-fg-light: #fffafb;
+  --primary-fg-dark: #fff7f9;
+  --accent-soft-light: #f6e2e7;
+  --accent-soft-dark: #291c20;
+  --chart-1-light: #b84a62;
+  --chart-1-dark: #c4687c;
+  --chart-2-light: #7c6f9f;
+  --chart-2-dark: #8c7ea8;
+  --chart-3-light: #c88d6b;
+  --chart-3-dark: #b88b72;
+  --ring-light: #b84a62;
+  --ring-dark: #c4687c;
+  --scrollbar-track-light: #f1e6e3;
+  --scrollbar-track-dark: #161214;
+  --scrollbar-thumb-light: #9e5365;
+  --scrollbar-thumb-dark: #694952;
+}
+
+html[data-palette="ocean"] {
+  --bg-light: #f2f6f8;
+  --bg-dark: #0b0e12;
+  --card-light: #fbfdfe;
+  --card-dark: #12161c;
+  --muted-light: #e3ecf1;
+  --muted-dark: #192029;
+  --border-light: #d2dfe7;
+  --border-dark: #252e3a;
+  --primary-light: #0d6e8a;
+  --primary-dark: #2a8aa8;
+  --primary-fg-light: #f5fcff;
+  --primary-fg-dark: #f4fbfd;
+  --accent-soft-light: #daf0f6;
+  --accent-soft-dark: #15252f;
+  --chart-1-light: #0d6e8a;
+  --chart-1-dark: #3898b8;
+  --chart-2-light: #3b82a6;
+  --chart-2-dark: #5d8da8;
+  --chart-3-light: #64748b;
+  --chart-3-dark: #6f7f91;
+  --ring-light: #0d6e8a;
+  --ring-dark: #3898b8;
+  --scrollbar-track-light: #e4edf2;
+  --scrollbar-track-dark: #11161d;
+  --scrollbar-thumb-light: #35768d;
+  --scrollbar-thumb-dark: #3d5669;
+}
+
+html[data-palette="sage"] {
+  --bg-light: #f3f6f2;
+  --bg-dark: #0c100e;
+  --card-light: #fbfdfb;
+  --card-dark: #131815;
+  --muted-light: #e5ece3;
+  --muted-dark: #1b221e;
+  --border-light: #d4e0d2;
+  --border-dark: #26312b;
+  --primary-light: #2c6a4f;
+  --primary-dark: #34825f;
+  --primary-fg-light: #f5fbf8;
+  --primary-fg-dark: #f4fbf7;
+  --accent-soft-light: #dcece3;
+  --accent-soft-dark: #16261f;
+  --chart-1-light: #2c6a4f;
+  --chart-1-dark: #3f9970;
+  --chart-2-light: #528c6e;
+  --chart-2-dark: #5d9478;
+  --chart-3-light: #7c8c78;
+  --chart-3-dark: #7a8a80;
+  --ring-light: #2c6a4f;
+  --ring-dark: #3f9970;
+  --scrollbar-track-light: #e6ede5;
+  --scrollbar-track-dark: #111714;
+  --scrollbar-thumb-light: #447961;
+  --scrollbar-thumb-dark: #3d5c4c;
+}
+
+/* Density Compact Mode */
+html[data-density="compact"] {
+  --density-card-pad: 0.75rem;
+  --density-section-gap: 0.75rem;
+  --density-row-py: 0.4rem;
+  --density-control-h: 2.125rem;
+}
+
+/* ==========================================================================
+   Base Document Rules & Modern CSS Baseline
+   ========================================================================== */
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--corbel-bg);
+  color: var(--corbel-fg);
+  accent-color: var(--corbel-primary);
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--corbel-scrollbar-thumb) var(--corbel-scrollbar-track);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  scrollbar-width: thin;
+  scrollbar-color: var(--corbel-scrollbar-thumb) var(--corbel-scrollbar-track);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--corbel-bg);
+  color: var(--corbel-fg);
+  overflow-x: clip;
+}
+
+@supports not (scrollbar-color: auto) {
+  *,
+  html,
+  .corbel-scroll {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar,
+  html::-webkit-scrollbar,
+  .corbel-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb,
+  html::-webkit-scrollbar-thumb,
+  .corbel-scroll::-webkit-scrollbar-thumb {
+    background: var(--corbel-scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-track,
+  html::-webkit-scrollbar-track,
+  .corbel-scroll::-webkit-scrollbar-track {
+    background: var(--corbel-scrollbar-track);
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+textarea {
+  field-sizing: content;
+  min-height: 4.5rem;
+  max-height: 20rem;
+}
+
+/* Post-interaction form validation only (never premature :invalid) */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--corbel-danger);
+}
+
+.corbel-field:has(:user-invalid) .corbel-field-error {
+  display: block;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"],
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Crisp keyboard focus rings */
+:focus-visible {
+  outline: 2px solid var(--corbel-ring);
+  outline-offset: 2px;
+}
+
+/* Borderless Command Palette input (no focus ring box while typing) */
+.corbel-cmd-input,
+.corbel-cmd-input:focus,
+.corbel-cmd-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* Instant hover feedback on high-frequency table rows and list items */
+tbody tr,
+[role="row"],
+[data-list-item] {
+  transition: none !important;
+}
+
+/* Profile Pill Cloud Sync Animated Outline */
+@keyframes corbel-sync-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--corbel-primary) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--corbel-primary) 22%, transparent);
+  }
+}
+
+.corbel-sync-ring {
+  border-color: var(--corbel-primary) !important;
+  animation: corbel-sync-pulse 1.3s ease-in-out infinite;
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--corbel-card);
+  color: var(--corbel-fg);
+  border: 1px solid var(--corbel-border);
+  border-radius: var(--radius-xl);
+  padding: 0;
+  max-width: min(34rem, calc(100vw - 1.5rem));
+  width: 100%;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  background-color: rgba(12, 12, 16, 0.56);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   Corbel Component Surfaces (Dock, Glass Panes, KPI Tiles, Pill Tabs)
+   ========================================================================== */
+
+@layer components {
+  .corbel-pane {
+    background-color: var(--corbel-card);
+    border: 1px solid var(--corbel-border);
+    border-radius: var(--radius-xl);
+    padding: var(--density-card-pad);
+  }
+
+  .corbel-glass {
+    background-color: var(--corbel-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--corbel-border);
+  }
+
+  .corbel-dock {
+    background-color: var(--corbel-dock);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--corbel-border);
+    border-radius: var(--radius-2xl);
+  }
+
+  .corbel-kpi {
+    background-color: var(--corbel-card);
+    border: 1px solid var(--corbel-border);
+    border-radius: var(--radius-xl);
+    padding: var(--density-card-pad);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .corbel-pill-track {
+    background-color: var(--corbel-muted);
+    border: 1px solid var(--corbel-border);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .corbel-pill-tab {
+    border-radius: var(--radius-pill);
+    padding: 0.375rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--corbel-muted-fg);
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+  }
+
+  .corbel-pill-tab[aria-selected="true"],
+  .corbel-pill-tab[data-active="true"] {
+    background-color: var(--corbel-card-elevated);
+    color: var(--corbel-fg);
+    border-color: var(--corbel-border);
+  }
+
+  .corbel-btn-primary {
+    background-color: var(--corbel-primary);
+    color: var(--corbel-primary-fg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    min-height: var(--density-control-h);
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .corbel-btn-primary:hover:not(:disabled) {
+    opacity: 0.92;
+  }
+
+  .corbel-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .corbel-btn-secondary {
+    background-color: var(--corbel-card);
+    color: var(--corbel-fg);
+    border: 1px solid var(--corbel-border);
+    border-radius: var(--radius-md);
+    min-height: var(--density-control-h);
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .corbel-btn-secondary:hover:not(:disabled) {
+    background-color: var(--corbel-muted);
+  }
+
+  .corbel-input {
+    width: 100%;
+    min-height: var(--density-control-h);
+    padding: 0.5rem 0.75rem;
+    background-color: var(--corbel-card-elevated);
+    color: var(--corbel-fg);
+    border: 1px solid var(--corbel-border);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+  }
+
+  .corbel-input::placeholder {
+    color: var(--corbel-muted-fg);
+  }
+}
+
+/* ==========================================================================
+   View Transitions API & Fallback (Circular Clip-Path Reveal + 360ms Fallback)
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Smooth fallback for browsers without View Transitions API */
+html.corbel-theme-transitioning,
+html.corbel-theme-transitioning body,
+html.corbel-theme-transitioning .corbel-pane,
+html.corbel-theme-transitioning .corbel-dock,
+html.corbel-theme-transitioning .corbel-glass,
+html.corbel-theme-transitioning .corbel-kpi,
+html.corbel-theme-transitioning .corbel-pill-track,
+html.corbel-theme-transitioning .corbel-pill-tab,
+html.corbel-theme-transitioning .corbel-btn-primary,
+html.corbel-theme-transitioning .corbel-btn-secondary,
+html.corbel-theme-transitioning .corbel-input,
+html.corbel-theme-transitioning header,
+html.corbel-theme-transitioning aside,
+html.corbel-theme-transitioning nav,
+html.corbel-theme-transitioning main {
+  transition:
+    background-color 360ms ease,
+    color 360ms ease,
+    border-color 360ms ease !important;
+}
+
+html.corbel-theme-transitioning tbody tr,
+html.corbel-theme-transitioning [role="row"],
+html.corbel-theme-transitioning [data-list-item] {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   Forced Colors Mode (Windows High Contrast)
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  :root,
+  html.dark {
+    --corbel-bg: Canvas;
+    --corbel-fg: CanvasText;
+    --corbel-card: Canvas;
+    --corbel-card-elevated: Canvas;
+    --corbel-muted: Canvas;
+    --corbel-muted-fg: GrayText;
+    --corbel-border: ButtonBorder;
+    --corbel-primary: Highlight;
+    --corbel-primary-fg: HighlightText;
+    --corbel-ring: Highlight;
+  }
+
+  .corbel-pane,
+  .corbel-kpi,
+  .corbel-dock,
+  .corbel-glass,
+  .corbel-btn-primary,
+  .corbel-btn-secondary,
+  .corbel-input,
+  dialog:modal {
+    border: 1px solid ButtonBorder;
+    forced-color-adjust: auto;
+  }
+}
+
+/* ==========================================================================
+   Three-Tier Accessible Animation (WCAG 2.3.3 / C39 / 2.2.2)
+   ========================================================================== */
+
+@keyframes reduced-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  /* Global safety net: 0.01ms preserves animationend/transitionend JS hooks */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  html.corbel-theme-transitioning,
+  html.corbel-theme-transitioning * {
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Tier 1: Remove vestibular triggers */
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: none !important;
+  }
+
+  /* Tier 2: Soften interactive controls to <= 150ms opacity/color */
+  button,
+  a[href],
+  [role="button"],
+  input,
+  select,
+  textarea {
+    transition:
+      opacity 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease !important;
+  }
+
+  dialog[open] {
+    animation: reduced-fade-in 150ms ease both !important;
+  }
+
+  tbody tr,
+  [role="row"],
+  [data-list-item] {
+    transition: none !important;
+  }
+
+  /* Tier 3: Keep essential loading spinners */
+  .animate-spin {
+    animation-duration: 1s !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: linear !important;
+  }
+}

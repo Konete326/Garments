@@ -1,0 +1,49 @@
+{
+  "name": "ELiteDev Garments POS",
+  "short_name": "ELiteDev POS",
+  "description": "Garments Point of Sale, Inventory Matrix, and Sales Analytics for Pakistan retail outlets.",
+  "start_url": "/dashboard.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f6f8",
+  "theme_color": "#0d6e8a",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/brand-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New POS Sale",
+      "short_name": "POS",
+      "description": "Open the garments billing counter",
+      "url": "/dashboard.html#/admin/pos",
+      "icons": [{ "src": "/brand-icon.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Garments Inventory",
+      "short_name": "Items",
+      "description": "Manage garments, sizes, colors, and stock",
+      "url": "/dashboard.html#/admin/items",
+      "icons": [{ "src": "/brand-icon.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sales Overview",
+      "short_name": "Dashboard",
+      "description": "View daily PKR revenue and payment mix",
+      "url": "/dashboard.html#/admin/dashboard",
+      "icons": [{ "src": "/brand-icon.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

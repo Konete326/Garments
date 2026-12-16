@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("edg_color_scheme");
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (mode === "dark" || mode === "light") {
+            if (meta) meta.content = mode;
+            document.documentElement.classList.toggle("dark", mode === "dark");
+          } else {
+            if (meta) meta.content = "light dark";
+            var prefersDark =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.classList.toggle("dark", prefersDark);
+          }
+          var palette = localStorage.getItem("edg_palette") || "ocean";
+          document.documentElement.setAttribute("data-palette", palette);
+          var density = localStorage.getItem("edg_density") || "normal";
+          document.documentElement.setAttribute("data-density", density);
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="theme-color"
+      content="#f7f5f1"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121215"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="ELiteDev Garments — Point of Sale, Inventory Matrix, and Sales Analytics for Pakistan apparel retail."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ELiteDev Garments" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/brand-icon.png" />
+    <link rel="apple-touch-icon" href="/brand-icon.png" />
+    <title>ELiteDev Garments — POS &amp; Sales Analytics</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
